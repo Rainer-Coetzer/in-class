@@ -1,0 +1,129 @@
+/* Define CSS variables for colors */
+:root {
+    --primary-bg-color: #000000;
+    --primary-text-color: #ffffff;
+    --secondary-bg-color: #4b525c;
+    --secondary-text-color: #d1d5db;
+    --body-bg-color: #f3f4f6;
+    --body-text-color: #2c2c2c;
+    --card-bg-color: #ffffff;
+    --card-border-color: #e5e7eb;
+    --card-detail-color: #454a50;
+    --shadow-color: rgba(0, 0, 0, 0.1);
+}
+
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: var(--body-bg-color);
+    color: var(--body-text-color);
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+}
+
+
+.header {
+    background-color: var(--primary-bg-color);
+    color: var(--primary-text-color);
+    padding: 1.5rem;
+    box-shadow: 0 4px 6px var(--shadow-color);
+    border-bottom-left-radius: 0.5rem;
+    border-bottom-right-radius: 0.5rem;
+}
+
+.header .title {
+    font-size: 1.875rem; 
+    font-weight: 700;
+    text-align: center;
+}
+
+.footer {
+    background-color: var(--secondary-bg-color);
+    color: var(--secondary-text-color);
+    padding: 1rem;
+    text-align: center;
+    border-top-left-radius: 0.5rem;
+    border-top-right-radius: 0.5rem;
+    margin-top: 2rem;
+}
+
+
+.card {
+    background-color: var(--card-bg-color);
+    padding: 1.5rem;
+    border-radius: 0.75rem; 
+    box-shadow: 0 4px 6px var(--shadow-color);
+    border: 1px solid var(--card-border-color);
+    transition: all 0.3s ease-in-out;
+}
+
+.card:hover {
+    transform: scale(1.03);
+    box-shadow: 0 10px 15px var(--shadow-color);
+}
+
+.card-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.card-content figure {
+    margin-bottom: 1rem;
+}
+
+.card-content img {
+    border-radius: 9999px; 
+    width: 7rem; 
+    height: 7rem; 
+    object-fit: cover;
+    border-width: 4px;
+}
+
+.card-content figcaption {
+    margin-top: 0.5rem;
+    font-size: 1.25rem; 
+    font-weight: 600;
+}
+
+.card-content .details {
+    color: var(--card-detail-color);
+    font-size: 0.875rem; 
+    line-height: 1.5;
+}
+
+
+.profile-grid {
+    display: grid;
+    gap: 1.5rem; 
+    padding: 2rem;
+    flex-grow: 1;
+    
+    
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+}
+    
+    
+@media (min-width: 768px) {
+    .profile-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+    
+   
+@media (min-width: 1024px) {
+    .profile-grid {
+        grid-template-columns: repeat(3, minmax(0, 0.5fr));
+    }
+}
